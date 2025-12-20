@@ -23,6 +23,8 @@ export default function AppShell() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const user = useSelector((state) => state.auth.user);
+  const activeOrchard = useSelector((state) => state.orchard.activeOrchard); // ⚠️ فعلاً UI، بعداً از بک‌اند
+
 
   function handleLogout() {
     dispatch(logout());
@@ -33,6 +35,10 @@ export default function AppShell() {
     <div className="flex h-screen bg-gray-100">
       <aside className="w-64 bg-green-900 text-white p-4">
         <div className="text-xl font-bold">پیستاط</div>
+        {/* ⚠️ فعلاً تستی: نمایش باغ فعال. بعداً از بک‌اند + انتخاب باغ پر می‌شود */}
+<div className="mt-2 text-sm opacity-90">
+  {activeOrchard ? `باغ فعال: ${activeOrchard.name}` : "باغی انتخاب نشده"}
+</div>
 
         <nav className="mt-6 space-y-2">
           <MenuItem to="/dashboard" label="داشبورد" />
